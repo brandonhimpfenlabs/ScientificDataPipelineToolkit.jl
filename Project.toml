@@ -1,0 +1,7 @@
+name = "ScientificDataPipelineToolkit"
+uuid = "c13e366d-65c3-4b76-9f10-f9a2cad12345"
+authors = ["Brandon Himpfen"]
+version = "0.1.0"
+
+[compat]
+julia = ">= 1.9"

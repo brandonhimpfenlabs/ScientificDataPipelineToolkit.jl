@@ -1,0 +1,10 @@
+/.julia/
+/Manifest.toml
+*.jl.cov
+*.jl.*.cov
+*.jl.mem
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
