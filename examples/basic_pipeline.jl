@@ -17,7 +17,7 @@ pipeline = Pipeline(
     MemorySink(),
 )
 
-result = run(pipeline)
+result = execute(pipeline)
 println("Processed rows:")
 println(result)
 println()

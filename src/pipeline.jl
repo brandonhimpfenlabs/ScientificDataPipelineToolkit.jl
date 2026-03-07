@@ -1,4 +1,4 @@
-function run(pipeline::Pipeline)
+function execute(pipeline::Pipeline)
     rows = _ensure_rows(load(pipeline.source))
     for transform in pipeline.transforms
         rows = _ensure_rows(apply(transform, rows))
@@ -11,7 +11,7 @@ end
 
 Return a lightweight summary dictionary for a row-table dataset.
 """
-function summarize(rows::RowTable)
+function summarize(rows::AbstractVector{<:NamedTuple})
     column_names = collect(_rowkeys(rows))
     nrows = length(rows)
 

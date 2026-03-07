@@ -4,11 +4,11 @@ A lightweight Julia toolkit for building reproducible scientific data pipelines.
 
 This project provides a small but practical foundation for:
 
-- loading tabular data from CSV-like files.
-- transforming records through composable pipeline steps.
-- cleaning and normalizing scientific datasets.
-- exporting processed results to delimited files.
-- generating simple dataset summaries for validation and QA.
+- loading tabular data from CSV-like files
+- transforming records through composable pipeline steps
+- cleaning and normalizing scientific datasets
+- exporting processed results to delimited files
+- generating simple dataset summaries for validation and QA
 
 It is intentionally lightweight and dependency-free in its initial form so it can serve as a clean starting point for a broader research data tooling ecosystem under **Brandon Himpfen Labs**.
 
@@ -76,7 +76,7 @@ pipeline = Pipeline(
     MemorySink(),
 )
 
-result = run(pipeline)
+result = execute(pipeline)
 println(result)
 println(summarize(result))
 ```
@@ -89,10 +89,10 @@ A fuller example is included in [`examples/basic_pipeline.jl`](examples/basic_pi
 
 This first version uses a simple `Vector{NamedTuple}` row model to keep the API easy to understand and easy to extend. That makes it suitable for:
 
-- early-stage scientific tool prototyping.
-- small and medium tabular datasets.
-- reproducible transformation pipelines.
-- future adapters for CSV, Parquet, HDF5, NetCDF, Arrow, or database backends.
+- early-stage scientific tool prototyping
+- small and medium tabular datasets
+- reproducible transformation pipelines
+- future adapters for CSV, Parquet, HDF5, NetCDF, Arrow, or database backends
 
 ## Roadmap
 

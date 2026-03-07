@@ -20,7 +20,7 @@ using .ScientificDataPipelineToolkit
             MemorySink(),
         )
 
-        result = run(pipeline)
+        result = execute(pipeline)
         @test length(result) == 2
         @test result[1].sample == "A"
         @test result[1].value == 0.0
@@ -38,7 +38,7 @@ using .ScientificDataPipelineToolkit
             MemorySink(),
         )
 
-        result = run(pipeline)
+        result = execute(pipeline)
         @test keys(result[1]) == (:sample, :measurement)
         @test result[3].measurement == 30.0
     end

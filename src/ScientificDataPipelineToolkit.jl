@@ -8,7 +8,7 @@ include("transforms.jl")
 include("pipeline.jl")
 
 export Pipeline,
-       run,
+       execute,
        summarize,
        MemorySource,
        DelimitedFileSource,
