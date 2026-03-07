@@ -1,12 +1,13 @@
 struct SelectColumns <: AbstractTransform
     columns::Vector{Symbol}
 end
-SelectColumns(columns::Vector{Symbol}) = SelectColumns(columns)
+
 SelectColumns(columns::Symbol...) = SelectColumns(collect(columns))
 
 struct RenameColumns <: AbstractTransform
     mapping::Dict{Symbol,Symbol}
 end
+
 RenameColumns(mapping::Pair{Symbol,Symbol}...) = RenameColumns(Dict(mapping))
 
 struct FilterRows <: AbstractTransform
@@ -16,7 +17,7 @@ end
 struct DropMissingRows <: AbstractTransform
     columns::Vector{Symbol}
 end
-DropMissingRows(columns::Vector{Symbol}) = DropMissingRows(columns)
+
 DropMissingRows(columns::Symbol...) = DropMissingRows(collect(columns))
 
 struct AddColumn <: AbstractTransform
@@ -62,7 +63,7 @@ end
 apply(transform::FilterRows, rows::RowTable) = [row for row in rows if transform.predicate(row)]
 
 function apply(transform::DropMissingRows, rows::RowTable)
-    return [row for row in rows if all(!ismissing(getproperty(row, col)) for col in transform.columns)]
+    [row for row in rows if all(col -> !ismissing(getproperty(row, col)), transform.columns)]
 end
 
 function apply(transform::AddColumn, rows::RowTable)

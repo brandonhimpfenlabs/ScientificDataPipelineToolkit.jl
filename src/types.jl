@@ -2,7 +2,7 @@ abstract type AbstractSource end
 abstract type AbstractTransform end
 abstract type AbstractSink end
 
-const RowTable = Vector{NamedTuple}
+const RowTable = AbstractVector{<:NamedTuple}
 
 struct Pipeline
     source::AbstractSource
@@ -25,8 +25,8 @@ end
 Validate that a returned value looks like a row table.
 """
 function _ensure_rows(value)
-    if !(value isa Vector{<:NamedTuple})
-        throw(ArgumentError("expected a Vector of NamedTuple rows"))
+    if !(value isa AbstractVector{<:NamedTuple})
+        throw(ArgumentError("expected a vector of NamedTuple rows"))
     end
     return value
 end
